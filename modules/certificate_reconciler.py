@@ -2,7 +2,10 @@
 import pandas as pd
 
 from modules.certificate_validator import validate_certificate_results
-from modules.completeness_checker import detect_missing_tests
+from modules.completeness_checker import (
+    detect_missing_tests,
+    detect_duplicate_tests
+)
 from modules.revision_comparator import compare_certificate_revisions
 
 
@@ -46,6 +49,8 @@ def reconcile_certificate(
         expected_test_ids
     )
 
+    duplicate_tests = detect_duplicate_tests(revision_results)
+
     # 5. Compare certificate revisions
     certificate_revisions = revisions[
         revisions["certificate_id"] == certificate_id
@@ -63,7 +68,11 @@ def reconcile_certificate(
         ]
 
     # Determine overall reconciliation status
-    if not validation_issues.empty or not missing_tests.empty:
+    if (
+    not validation_issues.empty
+    or not missing_tests.empty
+    or not duplicate_tests.empty
+    ):
         reconciliation_status = "REQUIRES REVIEW"
     else:
         reconciliation_status = "RECONCILED"
@@ -76,6 +85,7 @@ def reconcile_certificate(
         "reported_test_count": len(revision_results),
         "validation_issues": validation_issues,
         "missing_tests": missing_tests,
+        "duplicate_tests": duplicate_tests,
         "revision_changes": revision_changes,
         "reconciliation_status": reconciliation_status
     }
