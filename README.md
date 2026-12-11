@@ -295,4 +295,11 @@ Potential extensions include:
 
 **Group 59 – BITS Pilani WILP**
 
-This project is developed as part of the Conversational AI assignment, Phase I.
+| Team Member | Area of Contribution |
+|---|---|
+| Mahalakshmi Prakhya (2025aa05818) | Streamlit application, revision history and technical report |
+| Aman Pachwari (2025ab05059) | Certificate validation functionality |
+| Akshatha S (2025ab05164) | Dataset and database management |
+| Vikrant Yashavant Mahantare (2025ab05202) | Chat assistant and conversational interface |
+
+**Project:** Mineral-Assay Certificate Validation and Sample-Lot Reconciliation Assistant
