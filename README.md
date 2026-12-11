@@ -65,7 +65,7 @@ The primary objectives of the project are to:
 | Data Processing | Pandas |
 | Conversational AI | Google Gemini API |
 | Environment Configuration | python-dotenv |
-| Testing | Python / pytest |
+| Testing | Python test scripts |
 
 ## 5. Project Structure
 
