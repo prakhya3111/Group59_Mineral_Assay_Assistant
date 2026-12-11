@@ -215,16 +215,59 @@ http://localhost:8501
 
 ## 8. Testing
 
-The project includes test scripts for checking key application components:
+The project includes individual test scripts to verify database setup, dataset integrity, certificate validation, completeness checking, revision comparison, and Gemini API integration.
 
-- Dataset validation
-- Database verification
-- Certificate reconciliation
-- Completeness checking
-- Revision comparison
-- Gemini API connectivity
+Run the following commands from the project root directory after activating the virtual environment and installing the dependencies.
 
-The application is also tested using sample-lot queries, certificate validation requests, invalid inputs, and multi-turn conversational interactions.
+### 8.1 Database Verification
+
+```bash
+python scripts/verify_database.py
+```
+
+Verifies database tables, record counts, and foreign-key integrity.
+
+### 8.2 Dataset Validation
+
+```bash
+python scripts/validate_dataset.py
+```
+
+Checks dataset record counts, unique identifiers, and relationships between related records.
+
+### 8.3 Certificate Completeness Checking
+
+```bash
+python scripts/test_completeness.py
+```
+
+Tests whether missing expected test results are correctly identified.
+
+### 8.4 Certificate Reconciliation
+
+```bash
+python scripts/test_reconciliation.py
+```
+
+Tests certificate validation and reconciliation using normal and discrepancy scenarios.
+
+### 8.5 Revision Comparison
+
+```bash
+python scripts/test_revision_comparison.py
+```
+
+Tests the identification of changes between successive certificate revisions.
+
+### 8.6 Gemini API Integration
+
+```bash
+python scripts/test_gemini.py
+```
+
+Tests the Gemini API connection and natural-language response generation. A valid Gemini API key must be configured in the `.env` file.
+
+The application is also evaluated using sample-lot queries, invalid inputs, and multi-turn conversational interactions.
 
 ## 9. Dataset
 
